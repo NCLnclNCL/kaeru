@@ -9,6 +9,7 @@
  void spoof_lock_state(void) {
 }
 void board_early_init(void) {
+    uint32_t addr = 0;
     printf("Entering early init for realme x7 5g\n");
     // BBK added a verification check to ensure the device was officially unlocked.
     // If the check fails, the bootloader exits fastboot mode and reboots.
@@ -34,6 +35,7 @@ void board_early_init(void) {
 }
 
 void board_late_init(void) {
+    uint32_t addr = 0;
     printf("Entering late init for realme x7 5g\n");
    // Suppresses the bootloader unlock warning shown during boot on
     // unlocked devices. In addition to the visual warning, it also
