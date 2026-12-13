@@ -403,4 +403,10 @@ menu "Device Support"
         default n
         help
           Say Y if you want to include support for rmx2176
+
+    config REALME_RMX2176CN
+        bool "Support realme x7 5g"
+        default n
+        help
+          Say Y if you want to include support for realme x7 5g
 endmenu
