@@ -179,5 +179,4 @@ config WDT_BASE
     default 0x10007000 if MEDIATEK_MT6833
     default 0x10007000 if MEDIATEK_MT6853
     default 0x10007000 if MEDIATEK_MT6877
-
 endmenu
