@@ -2,7 +2,7 @@ menu "Stage 1 Support"
 
 config STAGE1_SUPPORT
 	bool "Enable support for kaeru stage 1"
-	default n
+	default y
 	help
 	  Enable support for loading kaeru in multiple stages.
 	  This allows to inject a small initial stage that then loads the full kaeru stage 2.
