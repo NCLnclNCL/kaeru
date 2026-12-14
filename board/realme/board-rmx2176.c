@@ -200,7 +200,7 @@ void board_late_init(void) {
     }
   NOP(0x4c4352ea, 4);
 
-	if (mtk_detect_key(VOLUME_DOWN)) {
+	if (mtk_detect_key(VOLUME_UP)) {
         ((void (*)(void))(0x4c4287bc | 1))();
     }
 
