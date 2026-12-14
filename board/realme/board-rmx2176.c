@@ -1,4 +1,4 @@
-//
+     //
 // SPDX-FileCopyrightText: 2026 NCLnclNCL <nanvanu@gmail.com>
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
@@ -163,7 +163,7 @@ void board_early_init(void) {
         // Jump directly to command handler
         PATCH_MEM(addr + 0xF0, 0xE006);
     }
-	fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
+	//fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 }
 
 void board_late_init(void) {
