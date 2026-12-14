@@ -214,7 +214,7 @@ void board_late_init(void) {
  	 NOP(0x4c4352ea, 4);
 	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
 	addr = 0x4c45aad4;
-	PATCH_MEM(addr + 0xA02, 0xE02A);
+	PATCH_MEM(addr + 0x406, 0xE02A);
 
 	if (mtk_detect_key(VOLUME_UP)) {
         ((void (*)(void))(0x4c4287bc | 1))();
