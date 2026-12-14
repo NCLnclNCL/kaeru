@@ -88,6 +88,12 @@
 }
 void board_early_init(void) {
     uint32_t addr = 0;
+//spoof SBC
+  //  addr = SEARCH_PATTERN(LK_START, LK_END, 0x2360, 0xf2c1, 0x13c1, 0x6818);
+ //   if (addr) {
+  //      printf("Found SBC_EN at 0x%08X\n spoof it disable", addr);
+  //      FORCE_RETURN(addr, 0);
+  //  }
     // Regardless of whether spoofing is enabled, we always need to
     // disable image authentication. The user may just be using this
     // custom LK to unlock their device, or they may be spoofing
@@ -213,8 +219,8 @@ void board_late_init(void) {
     }
  	 NOP(0x4c4352ea, 4);
 	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
-	addr = 0x4c45aad4;
-	PATCH_MEM(addr + 0x406, 0xE02A);
+	//addr = 0x4c45aad4;
+	//PATCH_MEM(addr + 0x406, 0xE02A);
 
 	if (mtk_detect_key(VOLUME_UP)) {
         ((void (*)(void))(0x4c4287bc | 1))();
