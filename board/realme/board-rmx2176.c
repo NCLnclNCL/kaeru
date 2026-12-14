@@ -31,10 +31,10 @@
     addr = SEARCH_PATTERN(LK_START, LK_END, 0xB1D0, 0xB510, 0x4604, 0xF7FF, 0xFFDD);
     if (addr) {
         printf("Found seccfg_get_lock_state at 0x%08X\n", addr);
-        PATCH_MEM(addr + 0x30, 
+        PATCH_MEM(addr + 0x6, 
             0x2301,  // movs r3, #1
             0x6023,  // str r3, [r4, #0]
-            0x2002,  // movs r0, #2
+            0x2000,  // movs r0, #0
             0xbd10   // pop {r4, pc}
         );
     }
