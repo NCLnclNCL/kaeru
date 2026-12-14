@@ -121,6 +121,12 @@ void board_early_init(void) {
         printf("Found ccci_ld_md_sec_image_verify at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
     }
+	// fix Padding check failed, SIGNATURE_MISMATCH
+	addr = SEARCH_PATTERN(LK_START, LK_END, 0x2a00, 0xbf18, 0x2800, 0xe92d);
+    if (addr) {
+        printf("Found avb_rsa_verify at 0x%08X\n", addr);
+        FORCE_RETURN(addr, 1);
+    }
     printf("Entering early init for realme x7 5g\n");
     // BBK added a verification check to ensure the device was officially unlocked.
     // If the check fails, the bootloader exits fastboot mode and reboots.
