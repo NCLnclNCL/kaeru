@@ -98,7 +98,7 @@ void board_early_init(void) {
     // Same idea but for download policy, forcing get_dl_policy to return
     // 0 ensures no partition is marked as download-forbidden, so flashing
     // via fastboot works for all partitions.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, 0xF7FF, 0xFF6b, f000);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, 0xF7FF, 0xFF6b, 0xf000);
     if (addr) {
         printf("Found get_dl_policy at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
