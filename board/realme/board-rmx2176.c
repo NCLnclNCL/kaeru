@@ -4,8 +4,8 @@
 //
 
 #include <board_ops.h>
-#define VOLUME_UP 17
-#define VOLUME_DOWN 1
+#define VOLUME_UP 1
+#define VOLUME_DOWN 17
  void spoof_lock_state(void) {
     uint32_t addr = 0;
 	printf("Bootloader lock status spoofing enabled, applying patches.\n");
@@ -163,7 +163,7 @@ void board_early_init(void) {
         // Jump directly to command handler
         PATCH_MEM(addr + 0xF0, 0xE006);
     }
-	//fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
+	fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 }
 
 void board_late_init(void) {
