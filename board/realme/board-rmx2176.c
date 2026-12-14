@@ -176,7 +176,7 @@ void board_late_init(void) {
     // This patch get rid of the delay and the warning by forcing the
     // function that holds the logic to always return 0 and therefore
     // not executing the code that shows the warning.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, ,4b0e, 0x447b, 0x681b);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, ,0x4b0e, 0x447b, 0x681b);
     if (addr) {
         printf("Found orange_state_warning at 0x%08X\n", addr);
        FORCE_RETURN(addr, 0);
@@ -191,7 +191,12 @@ void board_late_init(void) {
         printf("Found dm_verity_corruption at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
     }
-
+	// skip Flashing is not allowed for Critical Partitions
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xe92d, 0x43f8, 0x4689, 0x4b24);
+    if (addr) {
+        printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
+        FORCE_RETURN(addr, 0);
+    }
 
     // On unlocked OPPO devices, volume key detection is broken, making it
     // difficult to enter fastboot or recovery mode through key combos.
