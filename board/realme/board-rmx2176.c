@@ -192,10 +192,10 @@ void board_late_init(void) {
         FORCE_RETURN(addr, 0);
     }
 	// skip Flashing is not allowed for Critical Partitions
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xe92d, 0x43f8, 0x4689, 0x4b24);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB302, 0xB430, 0x1C4D, 0x7803);
     if (addr) {
         printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
-        FORCE_RETURN(addr, 0);
+        FORCE_RETURN(addr, 1);
     }
 
     // On unlocked OPPO devices, volume key detection is broken, making it
