@@ -4,8 +4,9 @@
 //
 
 #include <board_ops.h>
-#define VOLUME_UP 1
-#define VOLUME_DOWN 17
+#define VOLUME_UP 17
+#define VOLUME_DOWN 1
+#define KEY_POWER 8
  void spoof_lock_state(void) {
     uint32_t addr = 0;
 	printf("Bootloader lock status spoofing enabled, applying patches.\n");
@@ -97,7 +98,7 @@ void board_early_init(void) {
     // Same idea but for download policy, forcing get_dl_policy to return
     // 0 ensures no partition is marked as download-forbidden, so flashing
     // via fastboot works for all partitions.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, 0xF7FF, 0xFF6f, 0xF000);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB508, 0xF7FF, 0xFF6b, f000);
     if (addr) {
         printf("Found get_dl_policy at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
@@ -199,16 +200,8 @@ void board_late_init(void) {
     }
   NOP(0x4c4352ea, 4);
 
-    // On unlocked OPPO devices, volume key detection is broken, making it
-    // difficult to enter fastboot or recovery mode through key combos.
-    //
-    // This patch restores expected behavior:
-    // - Volume Up → Recovery
-    // - Volume Down → Fastboot
-    if (mtk_detect_key(VOLUME_UP)) {
-        set_bootmode(BOOTMODE_RECOVERY);
-    } else if (mtk_detect_key(VOLUME_DOWN)) {
-        set_bootmode(BOOTMODE_FASTBOOT);
+	if (mtk_detect_key(KEY_VOLUME_DOWN)) {
+        ((void (*)(void))(0x4c4287bc | 1))();
     }
 
         // Show the current boot mode on screen when not performing a normal boot.
