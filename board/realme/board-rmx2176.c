@@ -195,7 +195,7 @@ void board_late_init(void) {
     addr = SEARCH_PATTERN(LK_START, LK_END, 0xB302, 0xB430, 0x1C4D, 0x7803);
     if (addr) {
         printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
-        FORCE_RETURN(addr, 1);
+     //   FORCE_RETURN(addr, 1);
     }
 
     // On unlocked OPPO devices, volume key detection is broken, making it
