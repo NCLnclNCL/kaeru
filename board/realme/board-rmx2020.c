@@ -157,11 +157,6 @@ void board_early_init(void) {
     }
 
 
-  //  if (mtk_detect_key(VOLUME_UP)) {
-//	printf("Found volume_up \n");
-  //  } else if (mtk_detect_key(VOLUME_DOWN)) {
-//	printf("Found volume_down \n");
-  //  }
    fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 }
 
@@ -190,7 +185,11 @@ void board_late_init(void) {
         printf("Found dm_verity_corruption at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
     }
-
+   if (mtk_detect_key(VOLUME_UP)) {
+	printf("Found volume_up \n");
+    } else if (mtk_detect_key(VOLUME_DOWN)) {
+	printf("Found volume_down \n");
+    }
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
         //
