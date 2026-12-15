@@ -65,7 +65,7 @@
     // reject the boot if the key doesn't match, causing the "Public key
     // used to sign data rejected" error. We patch both checks so any
     // key is accepted regardless.
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF47F, 0xAE37, 0xE657, 0xF8DD); //0x4c45b278
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF47F, 0xAE37, 0xE657); //0x4c45b278
     if (addr) {
         printf("Found load_and_verify_vbmeta at 0x%08X\n", addr);
 
