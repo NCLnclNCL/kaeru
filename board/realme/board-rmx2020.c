@@ -157,11 +157,11 @@ void board_early_init(void) {
     }
 
 
-    if (mtk_detect_key(VOLUME_UP)) {
-	printf("Found volume_up \n");
-    } else if (mtk_detect_key(VOLUME_DOWN)) {
-	printf("Found volume_down \n");
-    }
+  //  if (mtk_detect_key(VOLUME_UP)) {
+//	printf("Found volume_up \n");
+  //  } else if (mtk_detect_key(VOLUME_DOWN)) {
+//	printf("Found volume_down \n");
+  //  }
    fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 }
 
