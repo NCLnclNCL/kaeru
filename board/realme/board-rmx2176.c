@@ -189,6 +189,7 @@ void board_early_init(void) {
     if (mtk_detect_key(VOLUME_UP)) {
 printf("Found volume_up \n");
      //   set_bootmode(BOOTMODE_RECOVERY);
+        ((void (*)(void))(0x4c42ec00 | 1))();
     } else if (mtk_detect_key(VOLUME_DOWN)) {
       //  set_bootmode(BOOTMODE_FASTBOOT);
 printf("Found volume_down \n");
@@ -232,10 +233,10 @@ void board_late_init(void) {
 	//PATCH_MEM(addr + 0x406, 0xE02A);
 // NOP(0x4c45af2a, 4);
 // NOP(0x4c45af2e, 2);
-	if (mtk_detect_key(VOLUME_UP)) {
-	printf("Found volume_up \n");
-	        ((void (*)(void))(0x4c42ec00 | 1))();
-    }
+	//if (mtk_detect_key(VOLUME_UP)) {
+	//printf("Found volume_up \n");
+	//        ((void (*)(void))(0x4c42ec00 | 1))();
+  //  }
 
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
