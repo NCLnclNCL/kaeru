@@ -184,6 +184,13 @@ void board_early_init(void) {
         PATCH_MEM(addr + 0xF0, 0xE006);
     }
 	fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
+    // - Volume Up → Recovery
+    // - Volume Down → Fastboot
+    if (mtk_detect_key(VOLUME_UP)) {
+        set_bootmode(BOOTMODE_RECOVERY);
+    } else if (mtk_detect_key(VOLUME_DOWN)) {
+        set_bootmode(BOOTMODE_FASTBOOT);
+    }
 }
 
 void board_late_init(void) {
@@ -223,10 +230,10 @@ void board_late_init(void) {
 	//PATCH_MEM(addr + 0x406, 0xE02A);
 // NOP(0x4c45af2a, 4);
 // NOP(0x4c45af2e, 2);
-	if (mtk_detect_key(VOLUME_UP)) {
+//	if (mtk_detect_key(VOLUME_UP)) {
        //  set_bootmode(BOOTMODE_FASTBOOT);
-	  ((void (*)(uint32_t))(0x4c42d9fc | 1))(0x4E000000);
-    }
+//	  ((void (*)(uint32_t))(0x4c42d9fc | 1))(0x4E000000);
+ //   }
 
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
