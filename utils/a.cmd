@@ -1,0 +1,1 @@
+#python "D:\DOWNLOAD new\kaeru\utils\setup.py" -c rmx2020 -m "realme c3" -v realme -l "D:\DOWNLOAD new\kaeru\utils\lk-patched-realmec3-rui1.img" -s MT6768

@@ -413,4 +413,10 @@ menu "Device Support"
         default n
         help
           Say Y if you want to include support for realme x7 5g
+
+    config REALME_RMX2020
+        bool "Support realme c3"
+        default n
+        help
+          Say Y if you want to include support for realme c3
 endmenu
