@@ -185,10 +185,12 @@ void board_late_init(void) {
         printf("Found dm_verity_corruption at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
     }
+//this device change key when lock bootloader
    if (mtk_detect_key(VOLUME_UP)) {
-	printf("Found volume_up \n");
-    } else if (mtk_detect_key(VOLUME_DOWN)) {
 	printf("Found volume_down \n");
+    } else if (mtk_detect_key(VOLUME_DOWN)) {
+	printf("Found volume_up \n");
+	((void (*)(void))(0x4c427d20 | 1))();
     }
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
