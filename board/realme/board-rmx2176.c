@@ -224,7 +224,8 @@ void board_late_init(void) {
 // NOP(0x4c45af2a, 4);
 // NOP(0x4c45af2e, 2);
 	if (mtk_detect_key(VOLUME_UP)) {
-         set_bootmode(BOOTMODE_FASTBOOT);
+       //  set_bootmode(BOOTMODE_FASTBOOT);
+	  ((void (*)(uint32_t))(0x4c42d9fc | 1))(0x4E000000);
     }
 
         // Show the current boot mode on screen when not performing a normal boot.
