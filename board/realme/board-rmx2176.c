@@ -222,7 +222,7 @@ void board_late_init(void) {
 	//addr = 0x4c45aad4;
 	//PATCH_MEM(addr + 0x406, 0xE02A);
  NOP(0x4c45af2a, 4);
- NOP(0x4c45af2e, 4);
+ NOP(0x4c45af2e, 2);
 	if (mtk_detect_key(VOLUME_UP)) {
          set_bootmode(BOOTMODE_FASTBOOT);
     }
