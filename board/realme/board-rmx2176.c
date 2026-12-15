@@ -65,26 +65,26 @@
     // reject the boot if the key doesn't match, causing the "Public key
     // used to sign data rejected" error. We patch both checks so any
     // key is accepted regardless.
-//    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF47F, 0xAE6B, 0xE688, 0xF8DD);
- //   if (addr) {
-  //      printf("Found load_and_verify_vbmeta at 0x%08X\n", addr);
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xF47F, 0xAE37, 0xE657, 0xF8DD); //0x4c45b278
+    if (addr) {
+        printf("Found load_and_verify_vbmeta at 0x%08X\n", addr);
 
         // The chain key check first compares key lengths before calling
         // memcmp. If lengths differ, it skips memcmp and falls straight
         // to the error path. Change "cmp r2, r3" to "cmp r3, r3" so the
         // length check always succeeds, allowing execution to reach the
         // memcmp path (which we NOP below).
-   //     PATCH_MEM(addr - 0x32C, 0x451B);
+        PATCH_MEM(addr - 0x394, 0x451B);   //0x4c45aee4
 
         // NOP the bne.w that rejects mismatched chained vbmeta keys,
         // falling through to the success path unconditionally.
- //       NOP(addr, 2);
+        NOP(addr, 2);
 
-        // Replace "cmp r3, #0" with "movs r3, #1" so key_is_trusted
+        // Replace "cmp r4, #0" with "movs r4, #1" so key_is_trusted
         // is always nonzero and the following bne.w takes the success
         // branch.
-    //    PATCH_MEM(addr + 0x72, 0x2301);
-  //  }
+        PATCH_MEM(addr + 0x9c, 0x2401);   //0x4c45b314
+    }
 }
 void board_early_init(void) {
     uint32_t addr = 0;
