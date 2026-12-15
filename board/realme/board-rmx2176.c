@@ -232,8 +232,8 @@ void board_late_init(void) {
 	//PATCH_MEM(addr + 0x406, 0xE02A);
 // NOP(0x4c45af2a, 4);
 // NOP(0x4c45af2e, 2);
-	if (mtk_detect_key(VOLUME_DOWN)) {
-	printf("Found volume_down \n");
+	if (mtk_detect_key(VOLUME_UP)) {
+	printf("Found volume_up \n");
 	        ((void (*)(void))(0x4c42ec00 | 1))();
     }
 
