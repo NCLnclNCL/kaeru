@@ -194,7 +194,7 @@ void board_early_init(void) {
 	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
 	//addr = 0x4c45aad4;
 	//PATCH_MEM(addr + 0x406, 0xE02A);
- NOP(0x4c45af2a, 4);
+// NOP(0x4c45af2a, 4);
 //        4c45af2a 3f f4 18 af     beq.w      LAB_4c45ad5e
 // NOP(0x4c45af2e, 2);
 // Since we report the device as locked, AVB treats a bad signature,
