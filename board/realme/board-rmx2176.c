@@ -184,6 +184,44 @@ void board_early_init(void) {
         PATCH_MEM(addr + 0xF0, 0xE006);
     }
 	fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
+	// skip Flashing is not allowed for Critical Partitions
+    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB538, 0x4601, 0x4c37, 0x4605);
+    if (addr) {
+        printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
+        FORCE_RETURN(addr, 0);
+    }
+ 	 NOP(0x4c4352ea, 4);
+	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
+	//addr = 0x4c45aad4;
+	//PATCH_MEM(addr + 0x406, 0xE02A);
+// NOP(0x4c45af2a, 4);
+// NOP(0x4c45af2e, 2);
+// Since we report the device as locked, AVB treats a bad signature,
+    // hash mismatch, rollback or rejected key as fatal and won't boot
+    // modified or resigned images. Force it into "allow verification
+    // error" mode, the same path AVB uses when unlocked, so it tolerates
+    // any vbmeta and still builds slot_data and the kernel cmdline.
+    //
+    // We patch avb_slot_verify to force that flag on. This covers the
+    // recoverable errors above. Structurally invalid vbmeta is still
+    // rejected by AVB, but get_vfy_policy above already ungates boot.
+    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
+    if (addr) {
+        printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
+	//AND.W R8, R3, #1 thành MOV.W R8, #1
+       PATCH_MEM(addr, 0xF04F, 0x0801);
+    }
+//addr = SEARCH_PATTERN(LK_START, LK_END,
+//                      0xF003, 0x0801,
+//                      0x4604,
+//                      0x2300);
+
+//if (addr) {
+//    printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
+
+    // mov.w r8, #1
+//    PATCH_MEM(addr, 0xF04F, 0x0801);
+//}
     // - Volume Up → Recovery
     // - Volume Down → Fastboot
     if (mtk_detect_key(VOLUME_UP)) {
@@ -221,48 +259,12 @@ void board_late_init(void) {
         printf("Found dm_verity_corruption at 0x%08X\n", addr);
         FORCE_RETURN(addr, 0);
     }
-	// skip Flashing is not allowed for Critical Partitions
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB538, 0x4601, 0x4c37, 0x4605);
-    if (addr) {
-        printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
-        FORCE_RETURN(addr, 0);
-    }
- 	 NOP(0x4c4352ea, 4);
-	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
-	//addr = 0x4c45aad4;
-	//PATCH_MEM(addr + 0x406, 0xE02A);
-// NOP(0x4c45af2a, 4);
-// NOP(0x4c45af2e, 2);
+
 	//if (mtk_detect_key(VOLUME_UP)) {
 	//printf("Found volume_up \n");
 	//        ((void (*)(void))(0x4c42ec00 | 1))();
   //  }
-// Since we report the device as locked, AVB treats a bad signature,
-    // hash mismatch, rollback or rejected key as fatal and won't boot
-    // modified or resigned images. Force it into "allow verification
-    // error" mode, the same path AVB uses when unlocked, so it tolerates
-    // any vbmeta and still builds slot_data and the kernel cmdline.
-    //
-    // We patch avb_slot_verify to force that flag on. This covers the
-    // recoverable errors above. Structurally invalid vbmeta is still
-    // rejected by AVB, but get_vfy_policy above already ungates boot.
-    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
-    if (addr) {
-        printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
-	//AND.W R8, R3, #1 thành MOV.W R8, #1
-       PATCH_MEM(addr, 0xF04F, 0x0801);
-    }
-//addr = SEARCH_PATTERN(LK_START, LK_END,
-//                      0xF003, 0x0801,
-//                      0x4604,
-//                      0x2300);
 
-//if (addr) {
-//    printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
-
-    // mov.w r8, #1
-//    PATCH_MEM(addr, 0xF04F, 0x0801);
-//}
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
         //
