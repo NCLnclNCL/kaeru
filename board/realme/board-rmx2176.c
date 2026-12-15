@@ -221,9 +221,10 @@ void board_late_init(void) {
 	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
 	//addr = 0x4c45aad4;
 	//PATCH_MEM(addr + 0x406, 0xE02A);
-
+ NOP(0x4c45af2a, 4);
+ NOP(0x4c45af2e, 4);
 	if (mtk_detect_key(VOLUME_UP)) {
-        ((void (*)(void))(0x4c4287bc | 1))();
+         set_bootmode(BOOTMODE_FASTBOOT);
     }
 
         // Show the current boot mode on screen when not performing a normal boot.
