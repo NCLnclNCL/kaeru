@@ -156,8 +156,8 @@ void board_early_init(void) {
         PATCH_MEM(addr + 0xF0, 0xE006);
     }
 
-//         4c40471e 00 28           cmp        r0,#0x0 ->> r0,#0x9 fix panic when press key
-      PATCH_MEM(0x4c40471e, 0x2800, 0x2809);
+//         4c40471e 00 28           cmp        r0,#0x0(, 0x2800) ->> r0,#0x9 fix panic when press key
+      PATCH_MEM(0x4c40471e, 0x2809);
 
 //this device change key when lock bootloader
    if (mtk_detect_key(VOLUME_UP)) {
