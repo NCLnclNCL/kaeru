@@ -159,6 +159,8 @@ void board_early_init(void) {
 //         4c40471e 00 28           cmp        r0,#0x0(, 0x2800) ->> r0,#0x9 fix panic when press key
 	PATCH_MEM(0x4c442290, 0xbf00); //remove panic because dtb
 	PATCH_MEM(0x4c40471e, 0x2809); //remove panic next
+//        4c404900 03 28           cmp        r0,#0x3
+	PATCH_MEM(0x4c404900, 0x2809); // mainboard check
 //this device change key when lock bootloader
    if (mtk_detect_key(VOLUME_UP)) {
 	printf("Found volume_up \n");
