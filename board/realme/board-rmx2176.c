@@ -207,7 +207,7 @@ void board_early_init(void) {
     // We patch avb_slot_verify to force that flag on. This covers the
     // recoverable errors above. Structurally invalid vbmeta is still
     // rejected by AVB, but get_vfy_policy above already ungates boot.
-s    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
+    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
     if (addr) {
       printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
 	//AND.W R8, R3, #1 thành MOV.W R8, #1
