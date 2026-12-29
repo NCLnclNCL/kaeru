@@ -162,14 +162,13 @@ void board_early_init(void) {
 //        4c404900 03 28           cmp        r0,#0x3
 //	PATCH_MEM(0x4c404900, 0x2809); // mainboard check
 //this device change key when lock bootloader
+   fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
    if (mtk_detect_key(VOLUME_UP)) {
 	printf("Found volume_up \n");
-	//((void (*)(void))(0x4c427d20 | 1))();
+	((void (*)(void))(0x4c427d20 | 1))();
     } else if (mtk_detect_key(VOLUME_DOWN)) {
 	printf("Found volume_down \n");
     }
-
-   fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 }
 
 void board_late_init(void) {
