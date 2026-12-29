@@ -164,7 +164,7 @@ void board_early_init(void) {
 //this device change key when lock bootloader
    if (mtk_detect_key(VOLUME_UP)) {
 	printf("Found volume_up \n");
-	((void (*)(void))(0x4c427d20 | 1))();
+	//((void (*)(void))(0x4c427d20 | 1))();
     } else if (mtk_detect_key(VOLUME_DOWN)) {
 	printf("Found volume_down \n");
     }
