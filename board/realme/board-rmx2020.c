@@ -199,10 +199,10 @@ void board_late_init(void) {
     }
 //this device change key when lock bootloader
    if (mtk_detect_key(VOLUME_UP)) {
-	printf("Found volume_up \n");
+	printf("Found volume_down \n");
 	((void (*)(void))(0x4c427d20 | 1))();
     } else if (mtk_detect_key(VOLUME_DOWN)) {
-	printf("Found volume_down \n");
+	printf("Found volume_up \n");
     }
         // Show the current boot mode on screen when not performing a normal boot.
         // This is standard behavior in many LK images, but not in this one by default.
