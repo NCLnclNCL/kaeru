@@ -185,12 +185,13 @@ void board_early_init(void) {
     }
 	fastboot_register("oem bldr_spoof", cmd_spoof_bootloader_lock, 0);
 	// skip Flashing is not allowed for Critical Partitions
-    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB538, 0x4601, 0x4c37, 0x4605);
-    if (addr) {
-        printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
-        FORCE_RETURN(addr, 0);
-    }
- 	 NOP(0x4c4352ea, 4);
+//    addr = SEARCH_PATTERN(LK_START, LK_END, 0xB538, 0x4601, 0x4c37, 0x4605);
+ //   if (addr) {
+//        printf("Found Flashing is not allowed for Critical Partitions at 0x%08X\n", addr);
+ //       FORCE_RETURN(addr, 0);
+//    }
+	PATCH_MEM(0x4c435270, 0xe010);
+ 	// NOP(0x4c4352ea, 4);
 	// Skip if (!bVar2), jump to LAB_4c45af2e(0x4c45af30)
 	//addr = 0x4c45aad4;
 	//PATCH_MEM(addr + 0x406, 0xE02A);
@@ -206,11 +207,12 @@ void board_early_init(void) {
     // We patch avb_slot_verify to force that flag on. This covers the
     // recoverable errors above. Structurally invalid vbmeta is still
     // rejected by AVB, but get_vfy_policy above already ungates boot.
-    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
+s    addr = SEARCH_PATTERN(LK_START, LK_END,0xF003, 0x0801,0x4604,0x2300);
     if (addr) {
-        printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
+      printf("Found avb_slot_verify allow-error gate at 0x%08X\n", addr);
 	//AND.W R8, R3, #1 thành MOV.W R8, #1
-       PATCH_MEM(addr, 0xF04F, 0x0801);
+     //  PATCH_MEM(addr, 0xF04F, 0x0801);
+     PATCH_MEM(addr, 0xF04F, 0x0801);
     }
 //addr = SEARCH_PATTERN(LK_START, LK_END,
 //                      0xF003, 0x0801,
